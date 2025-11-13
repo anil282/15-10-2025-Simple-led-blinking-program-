@@ -1,0 +1,24 @@
+#include <avr/io.h>
+#include <util/delay.h>
+
+
+
+int main(void)
+{
+    // Set LED pins as output
+    DDRB |= (1 << PB5);              // Pin 13 → PB5
+    DDRD |= (1 << PD2) | (1 << PD6); // Pins 2 and 6 → PD2, PD6
+
+    while (1)
+    {
+        // Turn all LEDs ON
+        PORTB |= (1 << PB5);
+        for(volatile unsigned long int i = 0;i<50000;i++);   // blocking delay — CPU waits
+         PORTB &= ~(1 << PB5);
+        PORTD |= (1 << PD2) | (1 << PD6);
+        // Turn all LEDs OFF
+        for(volatile unsigned long int i = 0; i<500000;i++); 
+        PORTD &= ~((1 << PD2) | (1 << PD6));
+           // blocking delay — CPU waits
+    }
+}
